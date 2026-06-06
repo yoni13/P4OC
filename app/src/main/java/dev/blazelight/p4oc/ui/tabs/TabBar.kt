@@ -13,7 +13,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -21,7 +20,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.blazelight.p4oc.domain.model.SessionConnectionState
 import dev.blazelight.p4oc.domain.model.SessionPresence
 import dev.blazelight.p4oc.ui.components.status.SessionStatusDot
-import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
 import dev.blazelight.p4oc.ui.theme.Spacing
 
@@ -41,7 +39,6 @@ fun TabBar(
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val theme = LocalOpenCodeTheme.current
     val listState = rememberLazyListState()
 
     // Auto-scroll to active tab when it changes
@@ -54,14 +51,13 @@ fun TabBar(
 
     Surface(
         modifier = modifier.fillMaxWidth().testTag("tab_bar"),
-        color = theme.background,
-        tonalElevation = Spacing.none
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(Sizing.chipHeight)
-                .padding(horizontal = Spacing.xs),
+                .height(Sizing.tabBarHeight)
+                .padding(horizontal = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {
             LazyRow(
@@ -91,15 +87,14 @@ fun TabBar(
             }
 
             // Add button
-            IconButton(
+            FilledTonalIconButton(
                 onClick = onAddClick,
-                modifier = Modifier.size(Sizing.iconLg).testTag("tab_bar_add_button")
+                modifier = Modifier.size(Sizing.iconButtonMd).testTag("tab_bar_add_button")
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = "New tab",
-                    modifier = Modifier.size(Sizing.iconSm),
-                    tint = theme.textMuted
+                    modifier = Modifier.size(Sizing.iconMd)
                 )
             }
         }
@@ -119,21 +114,25 @@ private fun TabIndicator(
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val theme = LocalOpenCodeTheme.current
     val needsAttention = connectionState == SessionPresence.AWAITING_INPUT
 
     val backgroundColor = when {
-        needsAttention && !isActive -> theme.warning.copy(alpha = 0.15f)
-        isActive -> theme.backgroundElement
-        else -> theme.background
+        needsAttention && !isActive -> MaterialTheme.colorScheme.tertiaryContainer
+        isActive -> MaterialTheme.colorScheme.primaryContainer
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
 
     Surface(
         modifier = modifier
             .height(Sizing.tabHeight)
             .clickable(onClick = onClick, role = Role.Tab),
-        shape = RectangleShape,
-        color = backgroundColor
+        shape = MaterialTheme.shapes.extraLarge,
+        color = backgroundColor,
+        contentColor = if (isActive) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
     ) {
         Row(
             modifier = Modifier.padding(horizontal = Spacing.xs),
@@ -151,7 +150,7 @@ private fun TabIndicator(
                     imageVector = icon,
                     contentDescription = title,
                     modifier = Modifier.size(Sizing.iconXs),
-                    tint = if (isActive) theme.text else theme.textMuted
+                    tint = LocalContentColor.current
                 )
             }
 
@@ -160,9 +159,8 @@ private fun TabIndicator(
                 text = title,
                 style = MaterialTheme.typography.labelSmall,
                 color = when {
-                    needsAttention -> theme.warning
-                    isActive -> theme.text
-                    else -> theme.textMuted
+                    needsAttention -> MaterialTheme.colorScheme.onTertiaryContainer
+                    else -> LocalContentColor.current
                 },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -177,7 +175,7 @@ private fun TabIndicator(
                     modifier = Modifier
                         .size(Sizing.iconXs)
                         .clickable(onClick = onClose, role = Role.Button),
-                    tint = theme.textMuted
+                    tint = LocalContentColor.current
                 )
             }
         }

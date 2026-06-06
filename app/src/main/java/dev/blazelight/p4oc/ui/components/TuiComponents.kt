@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -16,7 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -32,8 +30,7 @@ import dev.blazelight.p4oc.ui.theme.Spacing
 // =============================================================================
 
 /**
- * TUI-style card with dense padding.
- * Use instead of Card { Column(Modifier.padding(16.dp)) { ... } }
+ * Shared Material card.
  */
 @Composable
 fun TuiCard(
@@ -49,8 +46,8 @@ fun TuiCard(
             colors = colors
         ) {
             Column(
-                modifier = Modifier.padding(Spacing.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.cardContentSpacing),
+                modifier = Modifier.padding(Spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 content = content
             )
         }
@@ -60,8 +57,8 @@ fun TuiCard(
             colors = colors
         ) {
             Column(
-                modifier = Modifier.padding(Spacing.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.cardContentSpacing),
+                modifier = Modifier.padding(Spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 content = content
             )
         }
@@ -85,8 +82,8 @@ fun TuiOutlinedCard(
             colors = colors
         ) {
             Column(
-                modifier = Modifier.padding(Spacing.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.cardContentSpacing),
+                modifier = Modifier.padding(Spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 content = content
             )
         }
@@ -96,8 +93,8 @@ fun TuiOutlinedCard(
             colors = colors
         ) {
             Column(
-                modifier = Modifier.padding(Spacing.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.cardContentSpacing),
+                modifier = Modifier.padding(Spacing.xl),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 content = content
             )
         }
@@ -122,10 +119,9 @@ fun TuiButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.height(Sizing.buttonHeightMd),
+        modifier = modifier.defaultMinSize(minHeight = Sizing.buttonHeightLg),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
         contentPadding = contentPadding,
         content = content
     )
@@ -145,10 +141,9 @@ fun TuiOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.height(Sizing.buttonHeightMd),
+        modifier = modifier.defaultMinSize(minHeight = Sizing.buttonHeightLg),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
         contentPadding = contentPadding,
         content = content
     )
@@ -168,10 +163,9 @@ fun TuiTextButton(
 ) {
     TextButton(
         onClick = onClick,
-        modifier = modifier.height(Sizing.buttonHeightMd),
+        modifier = modifier.defaultMinSize(minHeight = Sizing.buttonHeightLg),
         enabled = enabled,
         colors = colors,
-        shape = RectangleShape,
         contentPadding = contentPadding,
         content = content
     )
@@ -411,9 +405,8 @@ fun TuiChip(
             selected = selected,
             onClick = onClick,
             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-            modifier = modifier.height(Sizing.chipHeight),
+            modifier = modifier,
             enabled = enabled,
-            shape = RectangleShape,
             leadingIcon = leadingIcon?.let {
                 {
                     Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconSm))
@@ -424,9 +417,8 @@ fun TuiChip(
         AssistChip(
             onClick = { },
             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-            modifier = modifier.height(Sizing.chipHeight),
+            modifier = modifier,
             enabled = false,
-            shape = RectangleShape,
             leadingIcon = leadingIcon?.let {
                 {
                     Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconSm))
@@ -496,7 +488,7 @@ fun TuiSection(
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall,
-            color = LocalOpenCodeTheme.current.accent,
+            color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = Spacing.screenPadding, vertical = Spacing.xs)
         )
         Column(
@@ -546,11 +538,10 @@ fun TuiAlertDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
-        containerColor = theme.backgroundPanel,
-        iconContentColor = theme.accent,
-        titleContentColor = theme.text,
-        textContentColor = theme.textMuted,
-        shape = RectangleShape,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        iconContentColor = MaterialTheme.colorScheme.primary,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         icon = icon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(Sizing.iconLg)) } },
         title = {
             Text(
@@ -769,7 +760,7 @@ fun TuiBadge(
         modifier = modifier,
         color = containerColor,
         contentColor = contentColor,
-        shape = RectangleShape
+        shape = MaterialTheme.shapes.small
     ) {
         Text(
             text = text,
@@ -837,11 +828,10 @@ fun TuiSnackbar(
     Snackbar(
         modifier = modifier,
         action = action,
-        containerColor = theme.backgroundElement,
-        contentColor = theme.text,
-        actionContentColor = theme.accent,
-        dismissActionContentColor = theme.accent,
-        shape = RectangleShape,
+        containerColor = MaterialTheme.colorScheme.inverseSurface,
+        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+        actionContentColor = MaterialTheme.colorScheme.inversePrimary,
+        dismissActionContentColor = MaterialTheme.colorScheme.inversePrimary,
         content = content
     )
 }
@@ -851,15 +841,7 @@ fun TuiSnackbar(
 // =============================================================================
 
 /**
- * TUI-style two-cell segmented toggle switch.
- *
- * Renders as two adjacent rectangular cells — OFF (left) and ON (right).
- * The active cell is filled with accent color and inverted text;
- * the inactive cell is hollow with muted text. Fixed width in both states.
- *
- * ┌──────┬──────┐      ┌──────┬──────┐
- * │▓ OFF ▓│  ON  │  vs  │  OFF │▓ ON ▓│
- * └──────┴──────┘      └──────┴──────┘
+ * Shared Material switch.
  */
 @Composable
 fun TuiSwitch(
@@ -868,92 +850,12 @@ fun TuiSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
-    val theme = LocalOpenCodeTheme.current
-    val contentAlpha = if (enabled) 1f else 0.38f
-
-    // Active cell: solid accent background with inverted text
-    val activeBg = theme.accent.copy(alpha = contentAlpha)
-    val activeText = theme.background.copy(alpha = contentAlpha)
-
-    // Inactive cell: panel background with muted text
-    val inactiveBg = theme.backgroundPanel.copy(alpha = contentAlpha)
-    val inactiveText = theme.textMuted.copy(alpha = contentAlpha)
-
-    val outerBorder = theme.border.copy(alpha = contentAlpha)
-    val dividerColor = theme.borderSubtle.copy(alpha = contentAlpha)
-
-    val monoLabel = MaterialTheme.typography.labelSmall.copy(
-        fontFamily = FontFamily.Monospace,
-        letterSpacing = 0.5.sp
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+        enabled = enabled
     )
-
-    Row(
-        modifier = modifier
-            .height(Sizing.buttonHeightSm)
-            .border(
-                width = Sizing.strokeMd,
-                color = outerBorder,
-                shape = RectangleShape
-            )
-            .then(
-                if (onCheckedChange != null && enabled) {
-                    Modifier.toggleable(
-                        value = checked,
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(),
-                        role = Role.Switch,
-                        onValueChange = onCheckedChange
-                    )
-                } else {
-                    Modifier
-                }
-            ),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // OFF cell (left)
-        Box(
-            modifier = Modifier
-                .width(Sizing.switchCellWidth)
-                .fillMaxHeight()
-                .background(
-                    color = if (!checked) activeBg else inactiveBg,
-                    shape = RectangleShape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "OFF",
-                style = monoLabel,
-                color = if (!checked) activeText else inactiveText
-            )
-        }
-
-        // Vertical divider
-        Box(
-            modifier = Modifier
-                .width(Sizing.strokeMd)
-                .fillMaxHeight()
-                .background(dividerColor)
-        )
-
-        // ON cell (right)
-        Box(
-            modifier = Modifier
-                .width(Sizing.switchCellWidth)
-                .fillMaxHeight()
-                .background(
-                    color = if (checked) activeBg else inactiveBg,
-                    shape = RectangleShape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "ON",
-                style = monoLabel,
-                color = if (checked) activeText else inactiveText
-            )
-        }
-    }
 }
 
 // =============================================================================
@@ -961,11 +863,7 @@ fun TuiSwitch(
 // =============================================================================
 
 /**
- * TUI-style integer stepper: [−] value [+]
- *
- * Renders as three adjacent rectangular cells sharing borders,
- * like a terminal spin-box widget. Use instead of Slider for
- * small discrete integer ranges.
+ * Material integer stepper for small discrete ranges.
  */
 @Composable
 fun TuiStepper(
@@ -977,70 +875,39 @@ fun TuiStepper(
     valueLabel: String = value.toString(),
     enabled: Boolean = true
 ) {
-    val theme = LocalOpenCodeTheme.current
-    val contentAlpha = if (enabled) 1f else 0.38f
-    val borderColor = theme.borderSubtle.copy(alpha = contentAlpha)
-
     val canDecrement = enabled && value - step >= range.first
     val canIncrement = enabled && value + step <= range.last
 
-    Row(
-        modifier = modifier
-            .height(Sizing.buttonHeightMd)
-            .border(
-                width = Sizing.strokeMd,
-                color = borderColor,
-                shape = RectangleShape
-            ),
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
-        // [−] button
-        StepperButton(
-            label = "−",
-            enabled = canDecrement,
-            onClick = { onValueChange((value - step).coerceAtLeast(range.first)) }
-        )
-
-        // Vertical divider
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .width(Sizing.strokeMd)
-                .background(borderColor)
-        )
-
-        // Value display
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .defaultMinSize(minWidth = Sizing.panelWidthSm)
-                .background(theme.backgroundElement.copy(alpha = 0.3f)),
-            contentAlignment = Alignment.Center
+        Row(
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            StepperButton(
+                label = "−",
+                enabled = canDecrement,
+                onClick = { onValueChange((value - step).coerceAtLeast(range.first)) }
+            )
+
             Text(
                 text = valueLabel,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontFamily = FontFamily.Monospace
-                ),
-                color = theme.accent.copy(alpha = contentAlpha),
+                modifier = Modifier
+                    .defaultMinSize(minWidth = Sizing.panelWidthSm)
+                    .padding(horizontal = Spacing.sm),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
+
+            StepperButton(
+                label = "+",
+                enabled = canIncrement,
+                onClick = { onValueChange((value + step).coerceAtMost(range.last)) }
+            )
         }
-
-        // Vertical divider
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .width(Sizing.strokeMd)
-                .background(borderColor)
-        )
-
-        // [+] button
-        StepperButton(
-            label = "+",
-            enabled = canIncrement,
-            onClick = { onValueChange((value + step).coerceAtMost(range.last)) }
-        )
     }
 }
 
@@ -1050,33 +917,14 @@ private fun StepperButton(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
-    val theme = LocalOpenCodeTheme.current
-    val textColor = if (enabled) theme.text else theme.textMuted.copy(alpha = 0.38f)
-
-    Box(
-        modifier = Modifier
-            .fillMaxHeight()
-            .width(Sizing.buttonHeightMd)
-            .then(
-                if (enabled) {
-                    Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(),
-                        role = Role.Button,
-                        onClick = onClick
-                    )
-                } else {
-                    Modifier
-                }
-            ),
-        contentAlignment = Alignment.Center
+    FilledTonalIconButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.size(Sizing.iconButtonMd)
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontFamily = FontFamily.Monospace
-            ),
-            color = textColor
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }

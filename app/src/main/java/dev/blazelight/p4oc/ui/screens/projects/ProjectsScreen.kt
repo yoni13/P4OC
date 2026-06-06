@@ -12,17 +12,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -77,10 +76,10 @@ fun ProjectsScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Spacing.md)
                     ) {
-                        Text(
-                            text = "✗",
-                            style = MaterialTheme.typography.displayMedium,
-                            color = theme.error
+                        Icon(
+                            imageVector = Icons.Default.ErrorOutline,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error
                         )
                         Text(
                             text = uiState.error ?: "Unknown error",
@@ -131,10 +130,10 @@ private fun EmptyProjectsMessage(staleProjectCount: Int) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
-        Text(
-            text = "◇",
-            style = MaterialTheme.typography.displayMedium,
-            color = theme.textMuted
+        Icon(
+            imageVector = Icons.Default.FolderOpen,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary
         )
         Text(
             text = stringResource(R.string.projects_no_projects),
@@ -159,7 +158,6 @@ private fun ProjectRow(
     project: ProjectDto,
     onClick: () -> Unit
 ) {
-    val theme = LocalOpenCodeTheme.current
     val projectName = project.worktree.substringAfterLast("/")
     val projectPath = project.worktree
     val createdDate = remember(project.time.created) {
@@ -169,7 +167,7 @@ private fun ProjectRow(
             localDateTime.dayOfMonth.toString().padStart(2, '0')
     }
 
-    Surface(
+    Card(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(
@@ -177,18 +175,19 @@ private fun ProjectRow(
                 role = Role.Button
             )
             .testTag("project_card_${project.id}"),
-        color = theme.backgroundElement,
-        shape = RectangleShape
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer
+        )
     ) {
         Row(
             modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.mdLg),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
         ) {
-            Text(
-                text = "▤",
-                style = MaterialTheme.typography.titleLarge,
-                color = theme.accent
+            Icon(
+                imageVector = Icons.Default.FolderOpen,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary
             )
             ProjectDetails(
                 name = projectName,
@@ -196,10 +195,10 @@ private fun ProjectRow(
                 createdDate = createdDate,
                 modifier = Modifier.weight(1f)
             )
-            Text(
-                text = "→",
-                style = MaterialTheme.typography.titleMedium,
-                color = theme.textMuted
+            Icon(
+                imageVector = Icons.Default.ArrowForward,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

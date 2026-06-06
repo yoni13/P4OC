@@ -9,13 +9,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * TUI-style spacing system for dense, terminal-like layouts.
+ * Material 3 spacing system tuned for a compact workspace application.
  *
  * Design principles:
- * - Minimal padding (4-8dp instead of 16-24dp)
- * - Tight vertical spacing between elements
- * - Compact cards and list items
- * - Maximum information density
+ * - 4dp base grid
+ * - Comfortable touch and reading space
+ * - Compact enough for code and agent workflows
  */
 @Immutable
 data class TuiSpacing(
@@ -24,47 +23,47 @@ data class TuiSpacing(
     val hairline: Dp = 1.dp,
     val xxs: Dp = 2.dp,
     val xs: Dp = 4.dp,
-    val sm: Dp = 6.dp,
-    val md: Dp = 8.dp,
-    val mdLg: Dp = 10.dp, // Between md and lg - for horizontal content padding
-    val lg: Dp = 12.dp,
-    val xl: Dp = 16.dp, // Use sparingly - only for major sections
+    val sm: Dp = 8.dp,
+    val md: Dp = 12.dp,
+    val mdLg: Dp = 14.dp,
+    val lg: Dp = 16.dp,
+    val xl: Dp = 24.dp,
 
     // Semantic spacing
     /** Internal padding for cards/containers */
-    val cardPadding: Dp = 8.dp,
+    val cardPadding: Dp = 16.dp,
     /** Padding for empty state containers */
-    val emptyStatePadding: Dp = 12.dp,
+    val emptyStatePadding: Dp = 24.dp,
     /** Padding for dialogs */
-    val dialogPadding: Dp = 12.dp,
+    val dialogPadding: Dp = 24.dp,
     /** Screen edge padding */
-    val screenPadding: Dp = 8.dp,
+    val screenPadding: Dp = 16.dp,
     /** Bottom sheet padding */
-    val sheetPadding: Dp = 8.dp,
+    val sheetPadding: Dp = 16.dp,
     /** List item internal padding */
-    val listItemPadding: Dp = 8.dp,
+    val listItemPadding: Dp = 12.dp,
     /** Input field padding */
-    val inputPadding: Dp = 8.dp,
+    val inputPadding: Dp = 12.dp,
 
     // Vertical arrangements
     /** Between items in a list */
-    val listItemSpacing: Dp = 4.dp,
+    val listItemSpacing: Dp = 8.dp,
     /** Between sections */
-    val sectionSpacing: Dp = 8.dp,
+    val sectionSpacing: Dp = 16.dp,
     /** Between elements in a card */
-    val cardContentSpacing: Dp = 6.dp,
+    val cardContentSpacing: Dp = 12.dp,
     /** Between form fields */
-    val formFieldSpacing: Dp = 6.dp,
+    val formFieldSpacing: Dp = 12.dp,
     /** Empty state element spacing */
-    val emptyStateSpacing: Dp = 8.dp,
+    val emptyStateSpacing: Dp = 12.dp,
 
     // Horizontal arrangements
     /** Between inline elements */
-    val inlineSpacing: Dp = 6.dp,
+    val inlineSpacing: Dp = 8.dp,
     /** Between icon and text */
-    val iconTextSpacing: Dp = 6.dp,
+    val iconTextSpacing: Dp = 8.dp,
     /** Between buttons */
-    val buttonSpacing: Dp = 6.dp
+    val buttonSpacing: Dp = 8.dp
 ) {
     // Convenience functions for common patterns
 

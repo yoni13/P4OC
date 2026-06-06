@@ -42,7 +42,6 @@ import dev.blazelight.p4oc.ui.components.TuiTextButton
 import dev.blazelight.p4oc.ui.navigation.Screen
 import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Spacing
-import dev.blazelight.p4oc.ui.theme.TuiShapes
 import dev.blazelight.p4oc.ui.workspace.WorkspaceRepositoryOwner
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -580,7 +579,7 @@ private fun FilesWorkspaceOption(
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick),
         color = theme.backgroundElement,
-        shape = TuiShapes.small,
+        shape = MaterialTheme.shapes.small,
     ) {
         Row(
             modifier = Modifier

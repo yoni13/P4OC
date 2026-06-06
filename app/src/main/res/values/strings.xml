@@ -315,7 +315,7 @@
     <string name="visual_settings_expand_reasoning_desc">Show reasoning/thinking content expanded</string>
     <string name="visual_settings_open_sub_agent_new_tab">Open Sub-Agents in New Tab</string>
     <string name="visual_settings_open_sub_agent_new_tab_desc">Open sub-agent sessions in a new tab instead of the current tab</string>
-    <string name="visual_settings_color_theme">Color Theme</string>
+    <string name="visual_settings_color_theme">Code Theme</string>
     <string name="visual_settings_oneline_minimal">Oneline (minimal)</string>
     <string name="visual_settings_compact_summary">Compact (summary)</string>
     <string name="visual_settings_expanded_full">Expanded (full details)</string>

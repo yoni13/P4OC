@@ -18,7 +18,6 @@ import androidx.compose.material3.MenuAnchorType
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -297,7 +296,7 @@ fun SessionListScreen(
                         .align(Alignment.BottomCenter)
                         .padding(Spacing.md),
                     action = {
-                        TextButton(onClick = viewModel::clearError, shape = RectangleShape) {
+                        TextButton(onClick = viewModel::clearError) {
                             Text(stringResource(R.string.sessions_dismiss))
                         }
                     }
@@ -479,12 +478,13 @@ private fun SessionCard(
                 role = Role.Button
             ),
         color = when {
-            presence == SessionPresence.BUSY -> theme.accent.copy(alpha = 0.1f)
-            presence == SessionPresence.RETRYING || presence == SessionPresence.ERROR -> theme.error.copy(alpha = 0.1f)
-            isSubAgent -> theme.backgroundElement.copy(alpha = 0.7f)
-            else -> theme.backgroundElement
+            presence == SessionPresence.BUSY -> MaterialTheme.colorScheme.primaryContainer
+            presence == SessionPresence.RETRYING || presence == SessionPresence.ERROR ->
+                MaterialTheme.colorScheme.errorContainer
+            isSubAgent -> MaterialTheme.colorScheme.surfaceContainerLow
+            else -> MaterialTheme.colorScheme.surfaceContainer
         },
-        shape = RectangleShape
+        shape = MaterialTheme.shapes.large
     ) {
         Row(
             modifier = Modifier
@@ -660,7 +660,7 @@ private fun ProjectChip(
 ) {
     Surface(
         onClick = onClick,
-        shape = RectangleShape,
+        shape = MaterialTheme.shapes.extraLarge,
         color = ProjectColors.colorForProject(projectId),
         modifier = Modifier
             .padding(start = Spacing.md)
@@ -709,12 +709,11 @@ private fun QuickActionCard(
             .fillMaxWidth()
             .semantics { this.contentDescription = contentDescription }
             .clickable(role = Role.Button, onClick = onClick),
-        color = theme.background,
-        shape = RectangleShape
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = MaterialTheme.shapes.large
     ) {
         Row(
             modifier = Modifier
-                .border(Sizing.strokeThin, theme.accent, RectangleShape)
                 .padding(horizontal = Spacing.md, vertical = Spacing.sm)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

@@ -18,7 +18,7 @@ val localProperties = Properties().apply {
 
 android {
     namespace = "dev.blazelight.p4oc"
-    compileSdk = 36
+    compileSdk = 37
 
     signingConfigs {
         create("release") {

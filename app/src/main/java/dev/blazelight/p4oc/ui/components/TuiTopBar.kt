@@ -1,31 +1,21 @@
 package dev.blazelight.p4oc.ui.components
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import dev.blazelight.p4oc.R
-import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.Sizing
-import dev.blazelight.p4oc.ui.theme.Spacing
 
 /**
- * Shared compact top bar for all tab-hosted screens.
- *
- * Replaces both custom Surface+Row bars and stock Material3 TopAppBar
- * with a single consistent height across Chat, Files, Terminal, Settings, etc.
- *
- * Handles status bar insets internally via a Spacer. When used inside
- * MainTabScreen (which consumes status bar insets upstream), the Spacer
- * collapses to 0dp. When used standalone, it pushes content below the
- * status bar while the Surface background extends behind it.
+ * Shared Material 3 app bar for tab-hosted screens.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TuiTopBar(
     title: String,
@@ -34,50 +24,37 @@ fun TuiTopBar(
     actions: @Composable RowScope.() -> Unit = {},
     titleContent: @Composable (() -> Unit)? = null
 ) {
-    val theme = LocalOpenCodeTheme.current
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = theme.backgroundElement,
-        tonalElevation = 0.dp
-    ) {
-        Column {
-            Spacer(Modifier.windowInsetsPadding(WindowInsets.statusBars))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.md, vertical = Spacing.xs),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (onNavigateBack != null) {
-                    IconButton(
-                        onClick = onNavigateBack,
-                        modifier = Modifier.size(Sizing.iconButtonMd)
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.cd_back),
-                            modifier = Modifier.size(Sizing.iconLg)
-                        )
-                    }
-                }
-
-                if (titleContent != null) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        titleContent()
-                    }
-                } else {
-                    Text(
-                        text = title,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium
+    TopAppBar(
+        modifier = modifier,
+        title = {
+            if (titleContent != null) {
+                titleContent()
+            } else {
+                Text(
+                    text = title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
+        },
+        navigationIcon = {
+            if (onNavigateBack != null) {
+                IconButton(
+                    onClick = onNavigateBack,
+                    modifier = Modifier.size(Sizing.iconButtonMd)
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.cd_back)
                     )
                 }
-
-                actions()
             }
-        }
-    }
+        },
+        actions = actions,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+        )
+    )
 }

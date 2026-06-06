@@ -12,7 +12,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -277,7 +276,7 @@ fun ChatScreen(
                 val theme = LocalOpenCodeTheme.current
                 Surface(
                     color = theme.warning.copy(alpha = 0.15f),
-                    shape = RectangleShape
+                    shape = MaterialTheme.shapes.large
                 ) {
                     Row(
                         modifier = Modifier
@@ -368,7 +367,7 @@ fun ChatScreen(
                         .align(Alignment.BottomCenter)
                         .padding(Spacing.md),
                     action = {
-                        TextButton(onClick = viewModel::clearError, shape = RectangleShape) {
+                        TextButton(onClick = viewModel::clearError) {
                             Text(stringResource(R.string.dismiss))
                         }
                     }

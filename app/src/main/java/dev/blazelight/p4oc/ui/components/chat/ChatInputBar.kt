@@ -1,19 +1,22 @@
 package dev.blazelight.p4oc.ui.components.chat
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -143,8 +146,8 @@ fun ChatInputBar(
 
     Box(modifier = modifier.fillMaxWidth()) {
         Surface(
-            color = theme.backgroundElement,
-            shape = RectangleShape
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shape = MaterialTheme.shapes.extraLarge
         ) {
             Column {
                 if (attachedFiles.isNotEmpty()) {
@@ -157,11 +160,10 @@ fun ChatInputBar(
                     ) {
                         attachedFiles.forEach { file ->
                             Surface(
-                                shape = RectangleShape,
-                                color = theme.accent.copy(alpha = 0.1f),
+                                shape = MaterialTheme.shapes.extraLarge,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
                                 modifier = Modifier
-                                    .height(Sizing.buttonHeightSm)
-                                    .border(Sizing.strokeMd, theme.border, RectangleShape)
+                                    .height(Sizing.chipHeight)
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = Spacing.mdLg),
@@ -177,13 +179,15 @@ fun ChatInputBar(
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.widthIn(max = Sizing.panelWidthMd)
                                     )
-                                    Text(
-                                        text = "×",
-                                        color = theme.textMuted,
-                                        fontFamily = FontFamily.Monospace,
-                                        modifier = Modifier.clickable(
-                                            role = Role.Button
-                                        ) { onRemoveAttachment(file.path) }
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier
+                                            .size(Sizing.iconSm)
+                                            .clickable(role = Role.Button) {
+                                                onRemoveAttachment(file.path)
+                                            }
                                     )
                                 }
                             }
@@ -206,11 +210,10 @@ fun ChatInputBar(
                                 .semantics { contentDescription = attachDescription }
                                 .testTag("chat_attach_button")
                         ) {
-                            Text(
-                                text = "+",
-                                color = theme.accent,
-                                fontFamily = FontFamily.Monospace,
-                                style = MaterialTheme.typography.titleMedium
+                            Icon(
+                                imageVector = Icons.Default.AttachFile,
+                                contentDescription = attachDescription,
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -219,24 +222,18 @@ fun ChatInputBar(
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = Sizing.textFieldHeightSm)
-                            .border(
-                                width = Sizing.strokeMd,
-                                color = theme.border,
-                                shape = RectangleShape
-                            )
                             .background(
-                                theme.background,
-                                RectangleShape
+                                MaterialTheme.colorScheme.surfaceContainerHighest,
+                                MaterialTheme.shapes.extraLarge
                             )
                             .padding(horizontal = Spacing.lg, vertical = Spacing.md),
                         contentAlignment = Alignment.CenterStart
                     ) {
                         if (value.isEmpty()) {
                             Text(
-                                "> Message...",
+                                "Message",
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontFamily = FontFamily.Monospace,
-                                color = theme.textMuted
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         BasicTextField(
@@ -281,38 +278,36 @@ fun ChatInputBar(
                                 .testTag("chat_input"),
                             enabled = true,
                             textStyle = TextStyle(
-                                fontFamily = FontFamily.Monospace,
                                 fontSize = TuiCodeFontSize.xxl,
-                                color = theme.text
+                                color = MaterialTheme.colorScheme.onSurface
                             ),
-                            cursorBrush = SolidColor(theme.accent),
+                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                             maxLines = 4
                         )
                     }
 
                     if (isBusy) {
-                        IconButton(
+                        FilledTonalIconButton(
                             onClick = onAbort,
                             modifier = Modifier
                                 .size(Sizing.iconButtonMd)
                                 .semantics { contentDescription = stopDescription }
                                 .testTag("chat_abort_button")
                         ) {
-                            Text(
-                                text = "■",
-                                color = theme.error,
-                                fontFamily = FontFamily.Monospace,
-                                style = MaterialTheme.typography.titleMedium
+                            Icon(
+                                imageVector = Icons.Default.Stop,
+                                contentDescription = stopDescription,
+                                tint = MaterialTheme.colorScheme.error
                             )
                         }
                     }
 
-                    IconButton(
+                    FilledIconButton(
                         onClick = {
                             when {
                                 canSend -> onSend()
                                 canQueue -> onQueueMessage()
-                                else -> return@IconButton
+                                else -> return@FilledIconButton
                             }
                             focusRequester.requestFocus()
                         },
@@ -325,11 +320,9 @@ fun ChatInputBar(
                         if (isLoading) {
                             TuiLoadingIndicator()
                         } else {
-                            Text(
-                                text = "↑",
-                                color = if (canSend || canQueue) theme.accent else theme.textMuted,
-                                fontFamily = FontFamily.Monospace,
-                                style = MaterialTheme.typography.titleMedium
+                            Icon(
+                                imageVector = Icons.Default.Send,
+                                contentDescription = sendContentDescription
                             )
                         }
                     }

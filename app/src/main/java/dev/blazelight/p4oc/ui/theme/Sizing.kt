@@ -4,11 +4,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * TUI sizing tokens for consistent dimensions.
+ * Material 3-aligned sizing tokens for consistent dimensions.
  *
  * Design principles:
- * - Smaller icons than Material defaults (20dp vs 24dp)
- * - Compact touch targets (44dp vs 48dp)
+ * - Standard Material icon sizing where density allows
+ * - Android minimum touch targets
  * - Dense list items and buttons
  */
 object Sizing {
@@ -16,21 +16,21 @@ object Sizing {
     val iconXxs: Dp = 10.dp // Tiny status indicators
     val iconXs: Dp = 14.dp // Inline indicators, badges
     val iconSm: Dp = 18.dp // List item secondary icons
-    val iconMd: Dp = 20.dp // Standard icons (default)
-    val iconAction: Dp = 22.dp // Action bar icons
+    val iconMd: Dp = 24.dp // Standard Material icon
+    val iconAction: Dp = 24.dp // Action bar icons
     val iconLg: Dp = 24.dp // Emphasis icons, action buttons
     val iconXl: Dp = 32.dp // Section headers
     val iconHero: Dp = 64.dp // Empty state icons
     val iconHeroLg: Dp = 96.dp // Large decorative icons
 
-    // Touch targets - Android minimum is 48dp, we use 44dp for density
-    val minTouchTarget: Dp = 44.dp
-    val touchTargetSm: Dp = 36.dp // Compact buttons (with hit area extension)
+    // Touch targets - Android minimum is 48dp
+    val minTouchTarget: Dp = 48.dp
+    val touchTargetSm: Dp = 40.dp // Compact controls with external hit area
 
     // Buttons
     val buttonHeightSm: Dp = 32.dp
-    val buttonHeightMd: Dp = 36.dp
-    val buttonHeightLg: Dp = 44.dp
+    val buttonHeightMd: Dp = 40.dp
+    val buttonHeightLg: Dp = 48.dp
 
     // List items
     val listItemHeightSm: Dp = 40.dp // Single line
@@ -48,19 +48,19 @@ object Sizing {
     val avatarLg: Dp = 40.dp
 
     // Chips / Tags
-    val chipHeight: Dp = 28.dp
+    val chipHeight: Dp = 40.dp
 
     // Dividers
     val dividerThickness: Dp = 0.5.dp
 
     // Input fields
-    val textFieldHeight: Dp = 48.dp
+    val textFieldHeight: Dp = 56.dp
     val textFieldHeightSm: Dp = 40.dp
 
     // IconButton sizes
     val iconButtonSm: Dp = 36.dp
-    val iconButtonMd: Dp = 40.dp
-    val iconButtonLg: Dp = 44.dp
+    val iconButtonMd: Dp = 48.dp
+    val iconButtonLg: Dp = 48.dp
 
     // Fixed-width panels
     val diffGutterWidth: Dp = 40.dp
@@ -75,7 +75,8 @@ object Sizing {
     val switchCellWidth: Dp = 40.dp // TuiSwitch ON/OFF cell width
     val treeIndent: Dp = 24.dp // Session tree indentation per level
     val chipMaxWidth: Dp = 150.dp // Project chip max width
-    val tabHeight: Dp = 22.dp // Tab bar item height
+    val tabHeight: Dp = 40.dp // Tab bar item height
+    val tabBarHeight: Dp = 56.dp
 
     // Progress indicators
     val progressBarHeight: Dp = 8.dp // Standard LinearProgressIndicator

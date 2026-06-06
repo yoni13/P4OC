@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -14,7 +15,6 @@ import androidx.navigation.compose.rememberNavController
 import dev.blazelight.p4oc.core.datastore.SettingsDataStore
 import dev.blazelight.p4oc.ui.navigation.NavGraph
 import dev.blazelight.p4oc.ui.navigation.Screen
-import dev.blazelight.p4oc.ui.theme.LocalOpenCodeTheme
 import dev.blazelight.p4oc.ui.theme.PocketCodeTheme
 import org.koin.android.ext.android.inject
 
@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
             PocketCodeTheme(themeName = themeName, darkTheme = darkTheme) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = LocalOpenCodeTheme.current.background
+                    color = MaterialTheme.colorScheme.background
                 ) {
                     // Use NavGraph for initial Server/Setup screens,
                     // then MainTabScreen takes over after connection

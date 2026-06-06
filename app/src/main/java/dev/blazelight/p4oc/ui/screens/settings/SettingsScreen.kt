@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -422,66 +421,63 @@ private fun SettingsItem(
 ) {
     val theme = LocalOpenCodeTheme.current
     val contentAlpha = if (enabled) 1f else 0.4f
-    val iconColor = (tint ?: theme.textMuted).copy(alpha = contentAlpha)
+    val iconColor = (tint ?: MaterialTheme.colorScheme.primary).copy(alpha = contentAlpha)
     val titleColor = (tint ?: theme.text).copy(alpha = contentAlpha)
 
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
-        color = theme.background,
-        shape = RectangleShape
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(
-                    if (onClick != null && enabled) {
-                        Modifier.clickable(role = Role.Button, onClick = onClick)
-                    } else {
-                        Modifier
-                    }
-                )
-                .padding(horizontal = Spacing.lg, vertical = Spacing.mdLg),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
-        ) {
-            Icon(
-                icon,
-                contentDescription = title,
-                modifier = Modifier.size(Sizing.iconMd),
-                tint = iconColor
+    ListItem(
+        headlineContent = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = titleColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            Column(modifier = Modifier.weight(1f)) {
+        },
+        supportingContent = subtitle?.let {
+            {
                 Text(
-                    text = title,
+                    text = it,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = titleColor,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = theme.textMuted.copy(alpha = contentAlpha),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
             }
-            if (showChevron) {
-                Text(
-                    text = "→",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = theme.textMuted.copy(alpha = contentAlpha)
+        },
+        leadingContent = {
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = contentAlpha),
+                shape = MaterialTheme.shapes.large
+            ) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    modifier = Modifier.padding(Spacing.sm).size(Sizing.iconMd),
+                    tint = iconColor
                 )
             }
-        }
-    }
-    // Thin separator
-    HorizontalDivider(
-        thickness = Sizing.dividerThickness,
-        color = theme.borderSubtle
+        },
+        trailingContent = if (showChevron) {
+            {
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+                )
+            }
+        } else {
+            null
+        },
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .then(
+                if (onClick != null && enabled) {
+                    Modifier.clickable(role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
     )
 }
